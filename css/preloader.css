@@ -1,0 +1,14 @@
+/* ========== прелоадер «оттенки»: перебор зелёных до #8ACE00 ========== */
+html.is-loading, html.is-loading body { overflow: hidden; }
+.pl5 {
+  position: fixed; inset: 0; z-index: 1000;
+  background: var(--c, #4a7a1e); display: grid; place-items: center;
+  transition: transform .9s cubic-bezier(.7,0,.2,1);
+  box-shadow: 0 18px 40px -12px rgba(0,0,0,.35);   /* нижний край читается, когда экран уезжает по такому же зелёному */
+}
+.pl5__hex { font-family: var(--f-display); font-weight: 700; font-size: min(22vw, 34vh); line-height: .8; color: #000; transform: scaleY(1.2); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.pl5__cap, .pl5__n { position: absolute; bottom: var(--pad); font-size: 13px; font-weight: 600; text-transform: uppercase; color: #000; }
+.pl5__cap { left: var(--pad); }
+.pl5__n { right: var(--pad); }
+.pl5.is-out { transform: translateY(-100%); }   /* уезжает вверх целиком */
+.pl5.is-gone { display: none; }

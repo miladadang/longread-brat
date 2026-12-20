@@ -1,0 +1,37 @@
+/* ========== Варианты расположения заголовка и квадрата (только для выбора, в финал не идёт) ========== */
+
+.font-lab {
+  position: fixed; z-index: 100; left: 50%; top: 52px; transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 4px; border-radius: 99px;
+  background: rgba(10,10,10,.88); backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,.6);
+}
+.font-lab button {
+  all: unset; cursor: pointer; padding: 7px 12px; border-radius: 99px;
+  font-size: 12px; font-weight: 600; letter-spacing: -.01em; color: rgba(255,255,255,.7); white-space: nowrap;
+}
+.font-lab button:hover { color: #fff; }
+.font-lab button[aria-pressed="true"] { background: var(--brat); color: var(--ink); }
+.font-lab button:focus-visible { outline: 2px solid var(--brat); outline-offset: 2px; }
+@media (max-width: 760px) { .font-lab { display: none; } }   /* на телефоне раскладка одна */
+
+@media (min-width: 761px) {
+  /* 2. заголовок приклеен к низу */
+  body[data-layout="2"] .hero__title { align-self: end; margin-bottom: 8px; }
+  /* 3. ниже центра, между серединой и низом */
+  body[data-layout="3"] .hero__title { align-self: end; margin-bottom: 13vh; }
+  /* 4. заголовок внизу, обложка крупнее и отдельно над ним — чуть заходит на буквы */
+  body[data-layout="4"] .hero__title { align-self: end; margin-bottom: 8px; }
+  body[data-layout="4"] { --sq: clamp(220px, 33vmin, 400px); }
+  /* 5. текст по центру, три строки одного размера */
+  body[data-layout="5"] .hero__title { align-self: center; }
+}
+
+/* ---------- белый фон (для сравнения) ---------- */
+.font-lab .lab-sep { width: 1px; background: rgba(255,255,255,.2); margin: 4px 4px; }
+body[data-bg="white"] .hero { background: #fff; }
+body[data-bg="white"] .hero__grain { opacity: .1; }
+/* белые подписи charli xcx на белом не видны — делаем их фирменным зелёным */
+body[data-bg="white"] .hero__ghost span { color: var(--brat); opacity: .85; }
+/* у обложки на белом нужна лёгкая тень, чтобы квадрат не терялся */
+body[data-bg="white"] .sq__art { box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 30px 60px -24px rgba(0,0,0,.35); }

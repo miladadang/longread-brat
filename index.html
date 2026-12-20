@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>brat: как зелёный квадрат стал больше, чем обложкой</title>
+  <meta name="description" content="Визуальная история альбома brat Charli XCX.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/layout-lab.css?v=2">
+  <link rel="stylesheet" href="css/preloader.css?v=3">
+</head>
+<body data-layout="2">
+  <!-- прелоадер «оттенки» -->
+  <div class="pl5" id="pl5" aria-hidden="true">
+    <span class="pl5__hex" id="pl5Hex">#4A7A1E</span>
+    <span class="pl5__cap">ищем тот самый зелёный</span>
+    <span class="pl5__n" id="pl5N">оттенок 0 / 500</span>
+  </div>
+  <script src="js/preloader.js?v=1"></script><!-- раскладка 2: заголовок прижат к низу. Варианты 1–5 и белый фон: подключить js/layout-lab.js -->
+
+  <!-- ============ 0. ТИТУЛ ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__grain" aria-hidden="true"></div>
+
+    <div class="hero__stickers" id="stickers" aria-hidden="true"></div>
+
+    <header class="hero__bar">
+      <span>визуальная история альбома brat</span>
+      <span>2024 → 2025</span>
+    </header>
+
+    <!-- строки заголовка собирает скрипт под ширину экрана -->
+    <h1 class="hero__title" id="title">
+      <span class="sr-only">Как зелёный квадрат стал больше, чем обложкой</span>
+      <span class="hero__lines" id="titleLines" aria-hidden="true"></span>
+    </h1>
+
+    <!-- обложка brat: кнопка play в углу включает музыку на весь лонгрид -->
+    <div class="sq" id="sq">
+      <button class="sq__art" type="button" data-play data-art aria-label="Включить трек 360 — Charli XCX">
+        <span class="cover-word">brat</span>
+      </button>
+      <button class="sq__play" type="button" data-play aria-label="Включить музыку">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.8v14.4c0 .8.9 1.3 1.6.9l11.2-7.2c.6-.4.6-1.3 0-1.7L9.1 3.9c-.7-.4-1.6.1-1.6.9z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>
+      </button>
+    </div>
+
+    <div class="hero__foot">
+      <p class="hero__lead">
+        <span>На создание обложки ушло пять месяцев.</span>
+        <span>Пролистай путь от&nbsp;первого макета до&nbsp;выхода альбома.</span>
+      </p>
+      <a class="scroll-btn" href="#story">
+        <span>листай вниз</span>
+        <span class="scroll-btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ плеер, который едет за читателем весь лонгрид ============ -->
+  <!-- плеер Яндекс Музыки: появляется после нажатия на обложку и едет за читателем -->
+  <aside class="dock" id="dock" aria-label="Музыка лонгрида"></aside>
+
+  <script src="js/hero.js?v=45"></script>
+    <!-- <script src="js/layout-lab.js?v=2"></script> панель выбора раскладки, выключена -->
+</body>
+</html>
