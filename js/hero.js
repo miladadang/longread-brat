@@ -78,12 +78,19 @@ function setPlaying(on) {
   $$('.sq__play').forEach(b => b.setAttribute('aria-label', on ? 'Выключить музыку' : 'Включить музыку'));
   if (on) playTimer = setTimeout(() => setPlaying(false), TRACK.length * 1000);
 }
+let startedAt = 0;
 function startMusic() {
+  startedAt = performance.now();
   const f = document.createElement('iframe');
   f.title = 'Яндекс Музыка: 360 — Charli xcx';
   f.allow = 'autoplay; clipboard-write';
   f.src = TRACK.src + '?autoplay=1';
-  dock.replaceChildren(f);
+  // пока плеер Яндекса грузится (1–3 с), в плашке видно, что музыка уже включается
+  const wait = document.createElement('span');
+  wait.className = 'dock__wait';
+  wait.innerHTML = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>включаем 360…';
+  f.addEventListener('load', () => setTimeout(() => wait.remove(), 600), { once: true });
+  dock.replaceChildren(f, wait);
   body.classList.add('has-player');
   setPlaying(true);
 }
@@ -151,7 +158,9 @@ function burst() {
 function onPlayPress() {
   body.classList.add('has-started');
   burst();
-  body.classList.contains('is-playing') ? stopMusic() : startMusic();
+  if (!body.classList.contains('is-playing')) return startMusic();
+  // второе нажатие сразу после первого (плеер ещё грузится) не выключает музыку
+  if (performance.now() - startedAt > 3000) stopMusic();
 }
 $$('[data-play]').forEach(b => b.addEventListener('click', onPlayPress));
 

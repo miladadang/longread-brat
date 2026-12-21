@@ -199,9 +199,18 @@ body.is-playing .sq__label .eq--sm { display: flex; }
   transition: opacity .35s ease, transform .45s cubic-bezier(.2,.9,.25,1.2);
 }
 .dock iframe { display: block; width: 100%; height: 100%; border: 0; }
+.dock__wait {
+  position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; padding: 0 18px;
+  background: #6b8534; color: #fff; font-size: 13px; font-weight: 600;
+}
+.eq { display: flex; gap: 2px; align-items: flex-end; height: 14px; }
+.eq i { width: 3px; height: 100%; transform-origin: bottom; transform: scaleY(.3); }
+.eq i:nth-child(2) { animation-delay: -.2s } .eq i:nth-child(3) { animation-delay: -.45s } .eq i:nth-child(4) { animation-delay: -.65s }
+@keyframes eq { 0%,100% { transform: scaleY(.3) } 50% { transform: scaleY(1) } }
+.dock__wait .eq i { background: #fff; animation: eq .8s ease-in-out infinite; }
 body.has-player .dock { opacity: 1; transform: none; pointer-events: auto; }
-/* на первом экране — наверху по центру, между двумя подписями: низ занят заголовком */
-body.has-player:not(.past-hero) .dock { right: calc(50% - 160px); bottom: auto; top: 12px; }
+/* на первом экране — внизу по центру, между подписью и кнопкой «листай вниз» */
+body.has-player:not(.past-hero) .dock { right: calc(50% - 160px); }
 
 /* ========== адаптив ========== */
 @media (max-width: 760px) {
@@ -216,7 +225,7 @@ body.has-player:not(.past-hero) .dock { right: calc(50% - 160px); bottom: auto; 
   .hero__foot { flex-direction: column; align-items: flex-start; gap: 18px; }
   .hero__lead span { white-space: normal; }
   .dock { left: 12px; right: 12px; bottom: 12px; width: auto; }
-  body.has-player:not(.past-hero) .dock { right: 12px; top: auto; bottom: 12px; }
+  body.has-player:not(.past-hero) .dock { right: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
