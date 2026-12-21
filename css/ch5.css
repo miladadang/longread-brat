@@ -1,0 +1,39 @@
+/* ========== ГЛАВА 5: как образ начали отпускать ========== */
+.ch5 { padding-top: 10vh; gap: 12vh; }
+/* «начали отпускать» начинается под словом «образ» — отступ ставит скрипт */
+.ch5__anchor { font-style: normal; }
+.ch5__title.is-anchored > span + span { align-self: flex-start; transform-origin: 0 100%; }
+
+.ch5__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start;
+  grid-template-areas: "left line"; }
+.ch5__left { grid-area: left; position: sticky; top: 16vh; display: grid; gap: calc(clamp(20px, 1.9vw, 30px) * 1.22); align-content: start; }   /* как между абзацами вступления */
+.ch5__lead { margin-top: -3vh; max-width: 20.5em; }
+/* шкала поднята так, что верх букв первой даты = верх букв вступления (сдвиг ставит скрипт) */
+.ch5__line { margin-top: var(--lift, 0px); }
+/* вывод журналистов — обычным наборным текстом под вступлением */
+.ch5__fader { max-width: 29em; }
+
+/* шкала */
+.ch5__line { grid-area: line; list-style: none; position: relative; display: grid; gap: 10vh; padding-left: 56px; margin-bottom: 24vh; }
+/* линия идёт от первой точки до последней — длину ставит скрипт */
+.ch5__line::before { content: ""; position: absolute; left: 10px; top: calc(var(--dotT, 0px) + 8px); height: var(--len, 0px); width: 2px; background: rgba(244,244,239,.15); }
+.ch5__fill { position: absolute; left: 10px; top: calc(var(--dotT, 0px) + 8px); width: 2px; height: calc(var(--p, 0) * var(--len, 0px)); background: var(--brat); }
+.ch5__ev { position: relative; display: grid; gap: 14px; opacity: .25; transition: opacity .4s; }
+.ch5__ev.on { opacity: 1; }
+.ch5__ev::before { content: ""; position: absolute; left: -53px; top: var(--dotT, 0px); width: 16px;   /* верх кружка = верх букв даты */ height: 16px; border-radius: 50%;
+  background: var(--ink); border: 2px solid rgba(244,244,239,.4); transition: background .3s, border-color .3s; }
+.ch5__ev.on::before { background: var(--brat); border-color: var(--brat); }
+.ch5__date { font: 700 clamp(48px, 5vw, 92px)/.84 var(--f-display); color: var(--brat); -webkit-text-stroke: .02em currentColor; text-transform: uppercase; }
+.ch5__ev .ch1__p { max-width: 17em; text-wrap: balance; }   /* две строки подписи — примерно поровну */
+
+@media (max-width: 760px) {
+  .ch5 { gap: 8vh; }
+  .ch5__row { grid-template-columns: 1fr; grid-template-areas: "lead" "line" "fader"; gap: 6vh; }
+  .ch5__left { display: contents; }
+  .ch5__lead { grid-area: lead; margin-top: 0; }
+  .ch5__line { margin-top: 0; }
+  .ch5__fader { grid-area: fader; }
+  .ch5__line { padding-left: 44px; gap: 6vh; margin-bottom: 0; }
+  .ch5__ev::before { left: -41px; }
+}
+@media (prefers-reduced-motion: reduce) { .ch5__ev { transition: none; } }

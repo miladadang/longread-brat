@@ -9,7 +9,7 @@
 .ch4__lead { margin-top: -.3em; max-width: 20.5em; }   /* верх заглавных = верх плиток */
 
 .k {
-  width: 100%; height: min(62vh, 600px);   /* во всю правую половину — край как у блоков выше */
+  width: 100%; height: clamp(280px, calc(82svh - 26vw), 600px);   /* во всю правую половину; по высоте — чтобы заголовок и плитки влезли в один экран */
   display: grid; gap: 6px; grid-template-columns: 1fr 1.35fr;
 }
 .k__cell { position: relative; overflow: hidden; clip-path: inset(calc(var(--c, 0) * 100%) 0 0 0); }
