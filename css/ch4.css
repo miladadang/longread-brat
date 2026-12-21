@@ -1,43 +1,77 @@
 /* ========== ГЛАВА 4: brat стал словом года ========== */
-.ch4 { padding-top: 10vh; gap: 12vh; overflow-x: clip; --blue: #2A2AF0; }
+.ch4 { padding-top: 10vh; gap: 12vh; overflow-x: clip; }
 /* «словом года» начинается под словом «стал» — отступ ставит скрипт */
 .ch4__anchor { font-style: normal; }
 .ch4__title.is-anchored > span + span { align-self: flex-start; transform-origin: 0 100%; }
 
-/* слева вступление (как в главах 2–3), справа две плитки по центру своей половины */
+/* слева вступление (как в главах 2–3), справа словарная карточка по центру своей половины */
 .ch4__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-.ch4__lead { margin-top: -.3em; max-width: 20.5em; }   /* верх заглавных = верх плиток */
+.ch4__lead { margin-top: -.3em; max-width: 20.5em; }   /* верх заглавных = верх карточки */
 
-.k {
-  width: 100%; height: clamp(280px, calc(82svh - 26vw), 600px);   /* во всю правую половину; по высоте — чтобы заголовок и плитки влезли в один экран */
-  display: grid; gap: 6px; grid-template-columns: 1fr 1.35fr;
+/* ---------- словарная статья (первый вариант) ---------- */
+.dict-wrap { display: grid; justify-items: center; }
+.dict {
+  position: relative; width: 100%; max-width: 560px;
+  background: var(--paper); color: var(--ink);
+  padding: clamp(22px, 2.6vw, 40px);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.8);
 }
-.k__cell { position: relative; overflow: hidden; clip-path: inset(calc(var(--c, 0) * 100%) 0 0 0); }
-.k__in { height: 100%; transform: translateY(calc(var(--c, 0) * 30%)); }
+.dict__head { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid rgba(10,10,10,.15); padding-bottom: 14px; margin-bottom: 18px; }
+.dict__word { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: clamp(56px, 6vw, 96px); line-height: .9; letter-spacing: -.03em; }
+.dict__ipa { font-size: 16px; color: rgba(10,10,10,.5); }
+.dict__defs { list-style: none; counter-reset: d; display: grid; gap: 16px; }
+.dict__defs li { counter-increment: d; display: grid; grid-template-columns: 1.6em auto 1fr; gap: 0 8px; align-items: baseline; font-size: clamp(16px, 1.3vw, 20px); font-weight: 500; line-height: 1.35; letter-spacing: -.02em; }
+.dict__defs li::before { content: counter(d) "."; font-weight: 700; }
+.dict__pos { font-style: italic; color: rgba(10,10,10,.5); font-size: .85em; }
 
-/* колонка BRAT крутится без остановки */
-.k__rep { background: var(--brat); }
-.k__repIn { position: absolute; inset: 0 0 auto; animation: k-up 18s linear infinite; }
-.k__rep p { font: 700 clamp(64px, 7.4vw, 130px)/.78 var(--f-display); color: var(--ink); text-align: center; -webkit-text-stroke: .015em var(--ink); }
-.k__rep p:nth-child(3n+2) { color: var(--blue); -webkit-text-stroke-color: var(--blue); }
-@keyframes k-up { to { transform: translateY(-50%); } }
+/* старое значение: линия проходит через текст */
+.dict__strike {
+  color: rgba(10,10,10,.75);
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 58% / 0% 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;   /* линия идёт по каждой строке */
+  transition: background-size .6s cubic-bezier(.6,0,.2,1), color .4s ease .5s;
+}
+.dict.is-on .dict__strike { color: rgba(10,10,10,.35); background-size: 100% 2px; }
 
-/* словарь: старое значение перечёркивается, новое заливается зелёным */
-.k__dict { background: var(--paper); color: var(--ink); }
-.k__dict .k__in { display: grid; align-content: start; gap: 3.2vh; padding: clamp(18px, 2vw, 30px); }
-.k__word { font: 700 clamp(44px, 4.2vw, 72px)/.9 Arial, Helvetica, sans-serif; letter-spacing: -.04em; }
-.k__word small { font: 400 .3em/1 var(--f-text); color: #888; margin-left: .4em; letter-spacing: 0; }
-.k__def { font: 500 clamp(14px, 1.15vw, 18px)/1.32 var(--f-text); letter-spacing: -.02em; }
-.k__def em { font-style: normal; display: block; font: 600 11px/1 var(--f-text); text-transform: uppercase; letter-spacing: .04em; color: #888; margin-bottom: .5em; }
-.k__old { text-decoration: none; color: color-mix(in srgb, var(--ink) calc(100% - var(--st, 0) * 55%), transparent);
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / calc(var(--st, 0) * 100%) 2px; }
-.k__new { font-weight: 600; padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  background: linear-gradient(var(--brat), var(--brat)) no-repeat 0 0 / calc(var(--hl, 0) * 100%) 100%; }
+/* новое значение: на зелёной полосе, печатается по буквам */
+.dict__type { background: var(--brat); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 .15em; font-weight: 600; }
+.dict__type.is-typing::after { content: ""; display: inline-block; width: 2px; height: 1em; background: var(--ink); vertical-align: -.12em; margin-left: 1px; animation: caret .8s steps(2) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.dict:not(.is-on) .dict__new { visibility: hidden; }
+
+/* штамп «слово года» */
+.dict__stamp {
+  position: absolute; right: -18px; top: -26px;
+  display: grid; justify-items: center; gap: 7px; text-align: center;
+  width: 112px; height: 112px; border-radius: 50%; place-content: center;
+  background: var(--brat); color: var(--ink);
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; line-height: 1;
+  transform: rotate(12deg) scale(0); opacity: 0;
+  box-shadow: 0 10px 24px -10px rgba(0,0,0,.5);
+}
+.dict__stamp b { font-family: var(--f-display); font-size: 40px; line-height: .75; letter-spacing: 0; }
+.dict.is-stamped .dict__stamp { animation: stamp .45s cubic-bezier(.3,1.5,.5,1) forwards; }
+@keyframes stamp {
+  0% { transform: rotate(30deg) scale(1.8); opacity: 0; }
+  100% { transform: rotate(12deg) scale(1); opacity: 1; }
+}
 
 @media (max-width: 760px) {
   .ch4 { gap: 8vh; }
   .ch4__row { grid-template-columns: 1fr; gap: 48px; }
-  .k { width: 100%; height: 66vh; grid-template-columns: 1fr 1.4fr; }
-  .k__rep p { font-size: 20vw; }
+  .ch4__lead { margin-top: 0; }
+  .dict { transform: rotate(-1deg); }
+  .dict__stamp { right: -6px; top: -34px; width: 92px; height: 92px; font-size: 9px; }
+  .dict__stamp b { font-size: 32px; }
+  .dict__stamp { gap: 6px; }
 }
-@media (prefers-reduced-motion: reduce) { .k__repIn { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .dict__strike { transition: none; }
+  .dict.is-stamped .dict__stamp { animation: none; transform: rotate(12deg); opacity: 1; }
+}
+
+/* место под новое значение занято заранее: невидимая копия задаёт высоту, текст печатается поверх — карточка не растёт */
+.dict__slot { display: grid; }
+.dict__layer { grid-area: 1 / 1; }
+.dict__ghost { visibility: hidden; }

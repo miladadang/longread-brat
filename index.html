@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/ch1.css?v=24">
   <link rel="stylesheet" href="css/ch2.css?v=5">
   <link rel="stylesheet" href="css/ch3.css?v=3">
-  <link rel="stylesheet" href="css/ch4.css?v=13">
+  <link rel="stylesheet" href="css/ch4.css?v=14">
   <link rel="stylesheet" href="css/ch5.css?v=7">
   <link rel="stylesheet" href="css/preloader.css?v=3">
 </head>
@@ -227,14 +227,19 @@
         <p class="ch1__p ch1__p--big">Название альбома стало обозначать настроение и&nbsp;стиль жизни, которые вышли&nbsp;далеко за&nbsp;пределы музыки.</p>
       </div>
 
-      <!-- две плитки: колонка BRAT крутится, словарь перечёркивает старое значение -->
-      <div class="k" id="ch4Tiles">
-        <div class="k__cell k__rep" aria-hidden="true"><div class="k__repIn"><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p></div></div>
-        <div class="k__cell k__dict"><div class="k__in">
-          <p class="k__word">brat<small>[bræt]</small></p>
-          <p class="k__def"><em>сущ.</em><s class="k__old">избалованный, капризный ребёнок</s></p>
-          <p class="k__def"><em>прил. · слово года 2024</em><b class="k__new">уверенный, независимый и&nbsp;гедонистический</b>&nbsp;— о&nbsp;человеке, его&nbsp;настроении и&nbsp;образе жизни</p>
-        </div></div>
+      <!-- словарная статья: старое значение зачёркивается, новое печатается -->
+      <div class="dict-wrap">
+        <article class="dict" id="dict">
+          <header class="dict__head">
+            <h3 class="dict__word">brat</h3>
+            <span class="dict__ipa">[bræt]</span>
+          </header>
+          <ol class="dict__defs">
+            <li class="dict__old"><span class="dict__pos">сущ.</span> <span class="dict__strike">избалованный, капризный ребёнок</span></li>
+            <li class="dict__new"><span class="dict__pos">прил.</span> <span class="dict__slot"><span class="dict__layer dict__ghost" aria-hidden="true"><span class="dict__type">уверенный, независимый и гедонистический — о&nbsp;человеке, его&nbsp;настроении и&nbsp;образе жизни</span></span><span class="dict__layer"><span class="dict__type" id="dictNew">уверенный, независимый и гедонистический — о&nbsp;человеке, его&nbsp;настроении и&nbsp;образе жизни</span></span></span></li>
+          </ol>
+          <p class="dict__stamp" aria-hidden="true">слово года<b>2024</b></p>
+        </article>
       </div>
     </div>
   </section>
@@ -275,7 +280,7 @@
   <script src="js/story.js?v=3"></script>
   <script src="js/ch1.js?v=16"></script>
   <script src="js/ch3.js?v=3"></script>
-  <script src="js/ch4.js?v=5"></script>
+  <script src="js/ch4.js?v=7"></script>
   <script src="js/ch5.js?v=4"></script>
     <!-- <script src="js/layout-lab.js?v=2"></script> панель выбора раскладки, выключена -->
 </body>
