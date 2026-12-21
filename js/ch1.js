@@ -63,26 +63,57 @@
     s.textContent = 'brat';
     t.appendChild(s);
     wall.appendChild(t); tiles.push(t);
+    // под курсором (или пальцем) плитка сразу докрашивается до своего цвета и замирает
+    const hold = () => {
+      tiles.forEach(x => x !== t && x.classList.remove('is-hover'));
+      t.classList.add('is-hover');
+      t.getAnimations().forEach(an => an.transitionProperty === 'background-color' && an.finish());
+    };
+    t.addEventListener('pointerenter', hold);
+    t.addEventListener('click', hold);
+    t.addEventListener('pointerleave', () => t.classList.remove('is-hover'));
   }
   // перебор продолжается: плитки меняют оттенки
   if (!reduce) setInterval(() => {
     for (let k = 0; k < 4; k++) {
       const i = Math.floor(Math.random() * tiles.length);
-      if (i === chosenIdx) continue;
+      // плитку, на которую смотрят, не перекрашиваем — её код должен совпадать с цветом
+      if (i === chosenIdx || tiles[i].classList.contains('is-hover')) continue;
       const c = shade(); tiles[i].style.setProperty('--c', c); tiles[i].dataset.hex = c;
     }
   }, 300);
 
   // стена «разворачивается» к читателю по мере прокрутки
   const view = wall.parentElement;
+  let dx = 0;
   function tilt() {
     const r = view.getBoundingClientRect();
     const k = Math.min(1, Math.max(0, 1 - (r.top + r.height / 2) / innerHeight)); // 0 внизу экрана → 1 вверху
     wall.style.setProperty('--ry', (-34 + k * 26) + 'deg');
     wall.style.setProperty('--rx', (18 - k * 12) + 'deg');
+    // перспектива уводит стену вбок — возвращаем её видимый центр в центр правой половины
+    const corners = [0, cols - 1, tiles.length - cols, tiles.length - 1].map(i => tiles[i].getBoundingClientRect());
+    const cx = (Math.min(...corners.map(c => c.left)) + Math.max(...corners.map(c => c.right))) / 2;
+    const v = view.getBoundingClientRect();
+    dx += (v.left + v.width / 2) - cx;
+    wall.style.setProperty('--dx', dx.toFixed(1) + 'px');
   }
   addEventListener('scroll', () => requestAnimationFrame(tilt), { passive: true });
   tilt();
+
+  // «оттенков зелёного»: последняя строка стоит на одной линии с низом цифр 500
+  const numBox = document.querySelector('.shades__num');
+  const numLbl = numBox.querySelector('span');
+  function alignNum() {
+    numLbl.style.transform = '';
+    const probe = () => { const i = document.createElement('i'); i.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; return i; };
+    const pb = probe(), pl = probe();
+    numBox.querySelector('b').appendChild(pb); numLbl.appendChild(pl);
+    const d = pb.getBoundingClientRect().top - pl.getBoundingClientRect().top;
+    pb.remove(); pl.remove();
+    numLbl.style.transform = `translateY(${d}px)`;
+  }
+  alignNum(); document.fonts.ready.then(alignNum); addEventListener('resize', alignNum);
 
   // счётчик 0 → 500, когда блок появился
   const num = document.getElementById('shadeNum');
