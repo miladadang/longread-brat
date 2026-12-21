@@ -199,8 +199,8 @@
 
 /* Вступление главы 1 «читается» при прокрутке: слова заливаются цветом, как текст во 2 блоке. */
 (() => {
-  const lead = document.querySelector('.ch1__lead');
-  if (!lead) return;
+  document.querySelectorAll('.ch1__lead').forEach(readOnScroll);
+  function readOnScroll(lead) {
   lead.querySelectorAll('p').forEach(p => {
     [...p.childNodes].forEach(n => {
       if (n.nodeType === 3) {
@@ -232,4 +232,5 @@
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', req);
   frame();
+  }
 })();
