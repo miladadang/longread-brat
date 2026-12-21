@@ -191,7 +191,7 @@ body.is-playing .sq__label .eq--sm { display: flex; }
 
 /* ========== плеер Яндекс Музыки ========== */
 .dock {
-  position: fixed; z-index: 50; right: var(--pad); bottom: var(--pad);
+  position: absolute; z-index: 50; right: calc(50% - 160px); bottom: var(--pad);   /* живёт на первом экране и уезжает вместе с ним */
   width: 320px; height: 60px; border-radius: 14px; overflow: hidden;
   background: #6b8534;                              /* цвет самого плеера, пока он грузится */
   box-shadow: 0 14px 34px -14px rgba(0,0,0,.6);
@@ -209,8 +209,7 @@ body.is-playing .sq__label .eq--sm { display: flex; }
 @keyframes eq { 0%,100% { transform: scaleY(.3) } 50% { transform: scaleY(1) } }
 .dock__wait .eq i { background: #fff; animation: eq .8s ease-in-out infinite; }
 body.has-player .dock { opacity: 1; transform: none; pointer-events: auto; }
-/* на первом экране — внизу по центру, между подписью и кнопкой «листай вниз» */
-body.has-player:not(.past-hero) .dock { right: calc(50% - 160px); }
+
 
 /* ========== адаптив ========== */
 @media (max-width: 760px) {
@@ -225,7 +224,6 @@ body.has-player:not(.past-hero) .dock { right: calc(50% - 160px); }
   .hero__foot { flex-direction: column; align-items: flex-start; gap: 18px; }
   .hero__lead span { white-space: normal; }
   .dock { left: 12px; right: 12px; bottom: 12px; width: auto; }
-  body.has-player:not(.past-hero) .dock { right: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
