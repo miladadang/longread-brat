@@ -1,0 +1,19 @@
+/* ========== ГЛАВА 3: зелёный вышел за пределы альбома ========== */
+.ch3 { padding-top: 10vh; gap: 12vh; }
+/* вступление — как в главе 2: тот же размер, ширина и расстояние до заголовка */
+.ch3__lead { margin-top: -3vh; max-width: 20.5em; }
+
+.stat { display: grid; justify-items: end; }   /* цифра — по правому краю */
+/* цифра набрана Arial, как надпись на обложке; скрипт подгоняет её во всю ширину */
+.stat__num {
+  display: flex; align-items: baseline; justify-content: space-between;
+  font-family: Arial, Helvetica, sans-serif; font-weight: 400; color: var(--brat);
+  line-height: .8; letter-spacing: -.03em; white-space: nowrap;
+  font-size: 30vw;                           /* стартовое значение, дальше — подгонка */
+  filter: blur(var(--b, 0px)); transition: filter .9s ease;
+}
+.stat__val { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
+.stat__plus { font-size: .62em; transform: translateY(-.32em); }
+.stat:not(.is-on) .stat__num { --b: 14px; }   /* до появления — размыта, как обложка */
+
+@media (prefers-reduced-motion: reduce) { .stat__num { transition: none; } }
