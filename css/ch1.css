@@ -6,10 +6,7 @@
   /* блок = мысль: между блоками главы одинаковый воздух */
   display: grid; gap: 30vh;
 }
-/* наборный текст по всему сайту — одной ширины: до линии сетки, где кончается колонка с текстом про макеты Фрини
-   (треть ширины контента минус промежуток 5vw) */
-:root { --body-w: calc((100vw - 4 * var(--pad) - 5vw) / 3); }
-.ch1__p { text-wrap: pretty; font-size: clamp(16px, 1.25vw, 19px); font-weight: 500; line-height: 1.42; letter-spacing: -.02em; max-width: var(--body-w); color: rgba(244,244,239,.82); }
+.ch1__p { text-wrap: pretty; font-size: clamp(16px, 1.25vw, 19px); font-weight: 500; line-height: 1.42; letter-spacing: -.02em; max-width: 34em; color: rgba(244,244,239,.82); }
 .ch1__p--big { font-size: clamp(20px, 1.9vw, 30px); font-weight: 600; line-height: 1.22; letter-spacing: -.035em; color: var(--paper); max-width: 24em; }
 .ch1__p i { font-style: normal; background: var(--brat); color: var(--ink); padding: 0 .12em; }
 
@@ -38,6 +35,7 @@
 /* ---------- 500 оттенков ---------- */
 .shades { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-items: end; }
 /* основной наборный текст: ~55–60 знаков в строке */
+.shades__text .ch1__p { max-width: 31em; }
 .shades__text { display: grid; gap: 28px; align-content: start; }
 .shades__num { display: flex; align-items: flex-end; gap: 14px; color: var(--brat); }
 .shades__num b {
@@ -86,6 +84,7 @@
 /* ---------- надпись ---------- */
 .type { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-items: end; }
 /* три строки почти одной длины без принудительного переноса */
+.type__text .ch1__p { max-width: calc((100vw - 4 * var(--pad) - 5vw) / 3); }   /* покороче: до линии сетки, как текст про макеты Фрини */
 .type__text { display: grid; gap: 34px; }
 .specimen { display: flex; align-items: flex-end; gap: 18px; color: var(--paper); }
 .specimen__aa { font-family: Arial, sans-serif; font-size: clamp(110px, 12vw, 200px); line-height: .8; letter-spacing: -.04em; }
@@ -128,7 +127,7 @@
 }
 
 @media (max-width: 760px) {
-  .ch1__p { max-width: none; }   /* на телефоне текст во всю ширину колонки */
+  .type__text .ch1__p { max-width: none; }
   .ch1 { gap: 18vh; padding: 12vh var(--pad); }
   .ch1__intro, .shades, .type, .lab { grid-template-columns: 1fr; }
   .shades, .type { gap: 36px; }

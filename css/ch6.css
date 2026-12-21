@@ -9,7 +9,7 @@
 
 .ch6__txt { display: grid; gap: calc(clamp(20px, 1.9vw, 30px) * 1.22); align-content: start; position: relative; z-index: 2; opacity: var(--to, 1); }
 .ch6__lead { font-size: clamp(20px, 1.9vw, 30px); max-width: 20.5em; margin-top: -.3em; }   /* верх заглавных = верх квадрата */
-.ch6__body { opacity: var(--bo, 0); transform: translateY(calc((1 - var(--bo, 0)) * 14px)); }
+.ch6__body { max-width: 29em; opacity: var(--bo, 0); transform: translateY(calc((1 - var(--bo, 0)) * 14px)); }
 
 /* вступление «читается» по мере сборки */
 .ch6__lead .w { color: rgba(244, 244, 239, .16); transition: color .35s ease; }
