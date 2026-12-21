@@ -1,8 +1,5 @@
 /* ========== ГЛАВА 5: как образ начали отпускать ========== */
-.ch5 { padding-top: 10vh; gap: 12vh; }
-/* «начали отпускать» начинается под словом «образ» — отступ ставит скрипт */
-.ch5__anchor { font-style: normal; }
-.ch5__title.is-anchored > span + span { align-self: flex-start; transform-origin: 0 100%; }
+.ch5 { padding-top: 10vh; gap: 12vh; }   /* после главы идёт глава 6, запас прокрутки для «1 июля» больше не нужен */
 
 .ch5__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start;
   grid-template-areas: "left line"; }
@@ -14,7 +11,7 @@
 .ch5__fader { max-width: 29em; }
 
 /* шкала */
-.ch5__line { grid-area: line; list-style: none; position: relative; display: grid; gap: 10vh; padding-left: 56px; margin-bottom: 24vh; }
+.ch5__line { grid-area: line; list-style: none; position: relative; display: grid; gap: 10vh; padding-left: 56px; }   /* без нижнего отступа: левый текст останавливается ровно по низу текста 1 июля */
 /* линия идёт от первой точки до последней — длину ставит скрипт */
 .ch5__line::before { content: ""; position: absolute; left: 10px; top: calc(var(--dotT, 0px) + 8px); height: var(--len, 0px); width: 2px; background: rgba(244,244,239,.15); }
 .ch5__fill { position: absolute; left: 10px; top: calc(var(--dotT, 0px) + 8px); width: 2px; height: calc(var(--p, 0) * var(--len, 0px)); background: var(--brat); }

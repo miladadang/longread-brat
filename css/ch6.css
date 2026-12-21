@@ -1,0 +1,51 @@
+/* ========== ГЛАВА 6: случайность или расчёт? ========== */
+.ch6 { padding-top: 10vh; padding-bottom: 0; gap: 0; overflow-x: clip; }
+
+/* сцена держится на экране, пока квадраты собираются в обложку */
+.ch6__pin { position: relative; height: 460vh; }
+.ch6__stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: center; align-items: start; }   /* верх текста = верх обложки, как в главах 4–5 */
+.ch6__stage > * { min-width: 0; }
+
+.ch6__txt { display: grid; gap: calc(clamp(20px, 1.9vw, 30px) * 1.22); align-content: start; position: relative; z-index: 2; opacity: var(--to, 1); }
+.ch6__lead { font-size: clamp(20px, 1.9vw, 30px); max-width: 20.5em; margin-top: -.3em; }   /* верх заглавных = верх квадрата */
+.ch6__body { max-width: 29em; opacity: var(--bo, 0); transform: translateY(calc((1 - var(--bo, 0)) * 14px)); }
+
+/* вступление «читается» по мере сборки */
+.ch6__lead .w { color: rgba(244, 244, 239, .16); transition: color .35s ease; }
+.ch6__lead .w.on { color: var(--paper); }
+.ch6__lead i.w {
+  font-style: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(var(--brat), var(--brat)) no-repeat 0 60% / 0% 92%;
+  transition: background-size .55s cubic-bezier(.6, 0, .2, 1), color .35s ease .1s;
+}
+.ch6__lead i.w.on { background-size: 100% 92%; color: var(--ink); }
+
+/* обложка: 64 квадрата одного цвета */
+.ch6__art { justify-self: center; position: relative; width: min(36vw, 64vh, 560px); aspect-ratio: 1; z-index: 1;
+  transform: translate(var(--ax, 0px), var(--ay, 0px)) scale(var(--as, 1)); will-change: transform; }
+.ch6__sq { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; background: var(--brat); will-change: transform; }
+/* когда сетка сложилась — под ней цельный квадрат, чтобы не было щелей между плитками */
+.ch6__cover { position: absolute; inset: 0; background: var(--brat); opacity: var(--co, 0); }
+.ch6__word { position: absolute; inset: 0; display: grid; place-items: center; opacity: var(--wo, 0); }
+.ch6__word span { font: 400 clamp(40px, 5.4vw, 90px)/1 Arial, Helvetica, sans-serif; letter-spacing: -.04em; color: var(--ink); filter: blur(1.6px); transform: scaleX(.88); display: block; }
+
+/* финал: обложка вырастает на весь экран */
+.ch6__final { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; text-align: center; gap: .3em;
+  color: var(--ink); pointer-events: none; opacity: var(--fo, 0); padding: 0 var(--pad); }
+.ch6__final p { white-space: nowrap; font: 700 clamp(44px, 8.6vw, 170px)/.86 var(--f-display); text-transform: uppercase; -webkit-text-stroke: .02em currentColor; transform: scaleY(1.2); }
+.ch6__final p + p { transform: scaleY(1.2) translateY(calc((1 - var(--fo, 0)) * 30px)); }
+
+/* наклейки brat, как на первом экране: разлетаются от центра, когда обложка заняла весь экран */
+.ch6__stickers { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.ch6__stickers .sticker { opacity: 0; }
+
+@media (max-width: 760px) {
+  .ch6__stage { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 5vh; }
+  .ch6__txt { display: grid; }
+  .ch6__txt > * { grid-area: 1 / 1; }
+  .ch6__lead { margin-top: 0; font-size: 18px; opacity: calc(1 - var(--bo, 0)); }
+  .ch6__art { width: 74vw; }
+  .ch6__final p { font-size: 12.4vw; }
+}
+@media (prefers-reduced-motion: reduce) { .ch6__lead .w { transition: none; } }
