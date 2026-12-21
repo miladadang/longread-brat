@@ -165,3 +165,40 @@
   addEventListener('resize', measure);
   render(0); measure();
 })();
+
+/* Вступление главы 1 «читается» при прокрутке: слова заливаются цветом, как текст во 2 блоке. */
+(() => {
+  const lead = document.querySelector('.ch1__lead');
+  if (!lead) return;
+  lead.querySelectorAll('p').forEach(p => {
+    [...p.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/([ \n\t]+)/).forEach(part => {
+          if (!part) return;
+          if (/^[ \n\t]+$/.test(part)) { frag.append(' '); return; }
+          const s = document.createElement('span');
+          s.className = 'w'; s.textContent = part;
+          frag.append(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) n.classList.add('w');
+    });
+  });
+  const words = [...lead.querySelectorAll('.w')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { words.forEach(w => w.classList.add('on')); return; }
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  function frame() {
+    const r = lead.getBoundingClientRect(), H = innerHeight;
+    // начинает заливаться, когда верх текста на 85% высоты экрана, заканчивает — когда низ текста на 55%
+    const start = H * .85, end = H * .55;
+    const q = clamp((start - r.top) / ((start - end) + r.height), 0, 1);
+    const n = Math.round(q * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < n));
+  }
+  let raf = 0;
+  const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  frame();
+})();

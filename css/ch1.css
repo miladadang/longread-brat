@@ -135,3 +135,13 @@
 .ch1 { grid-template-columns: minmax(0, 1fr); }
 .ch1 > * { min-width: 0; }
 .ch1__head { grid-template-columns: minmax(0, 1fr); }
+
+/* вступление «читается» при прокрутке — как текст во 2 блоке */
+.ch1__lead .w { color: rgba(244, 244, 239, .16); transition: color .35s ease; }
+.ch1__lead .w.on { color: var(--paper); }
+.ch1__lead i.w {
+  background: linear-gradient(var(--brat), var(--brat)) no-repeat 0 60% / 0% 92%;
+  transition: background-size .55s cubic-bezier(.6, 0, .2, 1), color .35s ease .1s;
+}
+.ch1__lead i.w.on { background-size: 100% 92%; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .ch1__lead .w { transition: none; } }
