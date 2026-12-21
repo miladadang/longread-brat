@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css?v=46">
   <link rel="stylesheet" href="css/layout-lab.css?v=2">
   <link rel="stylesheet" href="css/story.css?v=9">
+  <link rel="stylesheet" href="css/ch1.css?v=13">
   <link rel="stylesheet" href="css/preloader.css?v=3">
 </head>
 <body data-layout="2">
@@ -108,12 +109,77 @@
   <!-- обложка в полёте: из первого экрана в телефон -->
   <div class="flyer" id="flyer" aria-hidden="true"><span class="cover-word">brat</span></div>
 
+  <!-- ============ ГЛАВА 1: идея на телефоне — и месяцы работы ============ -->
+  <section class="ch1" id="ch1">
+
+    <header class="ch1__head">
+      <p class="ch1__label">глава 1</p>
+      <h2 class="ch1__title"><span>идея на телефоне</span><span>месяцы работы</span></h2>
+    </header>
+
+    <div class="ch1__intro">
+      <div class="ch1__lead">
+      <p class="ch1__p ch1__p--big">На&nbsp;вид обложка простая, но&nbsp;работа над&nbsp;ней заняла пять месяцев. Charli&nbsp;XCX предложила макет с&nbsp;зелёным фоном и&nbsp;словом <i>brat</i>.</p>
+      <p class="ch1__p ch1__p--big">Дизайнер Брент Дэвид Фрини и&nbsp;команда Special&nbsp;Offer вместе с&nbsp;Charli и&nbsp;её креативным директором Имоджен&nbsp;Страусс стали искать, каким должен быть каждый элемент.</p>
+      </div>
+    </div>
+
+    <!-- 500 оттенков: стена плиток в перспективе -->
+    <div class="shades">
+      <div class="shades__text">
+        <p class="shades__num"><b id="shadeNum">500</b><span>оттенков<br>зелёного</span></p>
+        <p class="ch1__p">Команда перебрала около 500 оттенков зелёного. Нужен был вызывающий цвет, который не&nbsp;казался&nbsp;бы привычным и&nbsp;приятным. В&nbsp;итоге Charli выбрала оттенок, вызвавший самую сильную негативную реакцию у&nbsp;команды.</p>
+        <p class="shades__hint">Наведи на плитку, чтобы увидеть код оттенка</p>
+      </div>
+      <div class="shades__view">
+        <div class="shades__wall" id="shadeWall" aria-hidden="true"></div>
+        <p class="shades__picked" id="shadePicked">#8ACE00 — выбор Charli</p>
+      </div>
+    </div>
+
+    <!-- надпись: Arial → пропорции → пикселизация -->
+    <div class="type">
+      <div class="type__text">
+        <div class="specimen" aria-hidden="true"><span class="specimen__aa">Aa</span><span class="specimen__name">Arial</span></div>
+        <p class="ch1__p">Параллельно искали подходящую надпись. За&nbsp;основу взяли Arial, но&nbsp;изменили пропорции букв. Проверяли разные шрифты, цвета и&nbsp;варианты пикселизации.</p>
+      </div>
+      <div class="lab">
+        <canvas class="lab__art" id="labArt" width="600" height="600" aria-label="Надпись brat на зелёном фоне"></canvas>
+        <div class="lab__controls">
+          <label>ширина букв <output id="oW">100%</output><input type="range" id="rW" min="70" max="100" value="100"></label>
+          <label>пикселизация <output id="oP">нет</output><input type="range" id="rP" min="0" max="10" value="0"></label>
+          <label>размытие <output id="oB">0</output><input type="range" id="rB" min="0" max="10" value="0"></label>
+          <button type="button" class="lab__final" id="labFinal">как на обложке</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ранние макеты с Figma Config -->
+    <div class="drafts">
+      <p class="ch1__p">Часть ранних макетов Фрини показал только в&nbsp;2026 году — на&nbsp;Figma Config. На&nbsp;них видно, сколько вариантов команда сравнивала, прежде чем остановиться на&nbsp;финальном.</p>
+      <div class="drafts__media">
+        <figure class="drafts__shot">
+          <img src="assets/ch1/drafts-talk.jpg" alt="Ранние варианты обложки brat в Figma: зелёные квадраты с надписью brat разными шрифтами и оттенками. Справа Брент Дэвид Фрини на сцене" loading="lazy">
+        </figure>
+        <p class="drafts__cap">Брент Дэвид Фрини показывает ранние макеты, Config 2026. Кадр из записи доклада, Figma</p>
+      </div>
+    </div>
+
+    <!-- Arial → надпись обложки: буквы сужаются, вытягиваются и размываются при скролле -->
+    <div class="morph" id="morph">
+      <div class="morph__stage">
+        <span class="morph__word" id="morphWord">brat</span>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ плеер, который едет за читателем весь лонгрид ============ -->
   <!-- плеер Яндекс Музыки: появляется после нажатия на обложку и едет за читателем -->
   <aside class="dock" id="dock" aria-label="Музыка лонгрида"></aside>
 
   <script src="js/hero.js?v=47"></script>
   <script src="js/story.js?v=3"></script>
+  <script src="js/ch1.js?v=10"></script>
     <!-- <script src="js/layout-lab.js?v=2"></script> панель выбора раскладки, выключена -->
 </body>
 </html>

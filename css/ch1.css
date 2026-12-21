@@ -1,0 +1,137 @@
+/* ========== ГЛАВА 1: идея на телефоне — и месяцы работы ========== */
+
+.ch1 {
+  background: var(--ink); color: var(--paper);
+  padding: 18vh calc(var(--pad) * 2) 16vh;
+  display: grid; gap: 22vh;
+}
+.ch1__p { text-wrap: pretty; font-size: clamp(16px, 1.25vw, 19px); font-weight: 500; line-height: 1.42; letter-spacing: -.02em; max-width: 34em; color: rgba(244,244,239,.82); }
+.ch1__p--big { font-size: clamp(20px, 1.9vw, 30px); font-weight: 600; line-height: 1.22; letter-spacing: -.035em; color: var(--paper); max-width: 24em; }
+.ch1__p i { font-style: normal; background: var(--brat); color: var(--ink); padding: 0 .12em; }
+
+/* ---------- заголовок ---------- */
+.ch1__head { display: grid; gap: 22px; }
+.ch1__title { padding-top: .22em; }
+.ch1__label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: -.01em; color: var(--brat); }
+.ch1__title {
+  font-family: var(--f-display); font-weight: 700; text-transform: uppercase; color: var(--brat);
+  font-size: clamp(64px, 11.2vw, 210px); line-height: .84; letter-spacing: -.012em;
+  -webkit-text-stroke: .028em currentColor; paint-order: stroke fill;
+}
+.ch1__title { display: flex; flex-direction: column; }
+.ch1__title span { display: block; width: max-content; transform: scaleY(1.2); transform-origin: 0 100%; }
+/* вторая строка приклеена к правому краю */
+.ch1__title span + span { margin-top: .2em; align-self: flex-end; transform-origin: 100% 100%; }
+/* абзацы вступления — через строку */
+/* как текст во 2 блоке: тот же размер, строка ~40 знаков */
+.ch1__lead { display: grid; gap: 1.22em; font-size: clamp(20px, 1.9vw, 30px); max-width: 18em; }
+.ch1__lead .ch1__p--big { max-width: none; text-wrap: pretty; }
+
+/* ---------- вступление + титры ---------- */
+.ch1__intro { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: -10vh; }
+
+/* ---------- 500 оттенков ---------- */
+.shades { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 5vw; align-items: end; }
+.shades__text { display: grid; gap: 28px; align-content: start; }
+.shades__num { display: flex; align-items: flex-end; gap: 14px; color: var(--brat); }
+.shades__num b {
+  font-family: var(--f-display); font-weight: 700; font-size: clamp(120px, 15vw, 260px); line-height: .78;
+  transform: scaleY(1.2); transform-origin: 0 100%; display: block; font-variant-numeric: tabular-nums;
+  -webkit-text-stroke: .02em currentColor; paint-order: stroke fill;
+}
+.shades__num span { font-size: 14px; font-weight: 600; text-transform: uppercase; line-height: 1.15; padding-bottom: 6px; }
+.shades__hint { font-size: 13px; color: rgba(244,244,239,.45); letter-spacing: -.01em; }
+.shades__hint::before { content: "↗ "; color: var(--brat); }
+
+.shades__view { position: relative; perspective: 1100px; }
+.shades__wall {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px;
+  transform: rotateY(var(--ry, -24deg)) rotateX(var(--rx, 12deg)) rotateZ(-3deg);
+  transform-style: preserve-3d; transform-origin: 60% 50%;
+  will-change: transform;
+}
+.shades__tile {
+  position: relative; aspect-ratio: 1; background: var(--c);
+  display: grid; place-items: center; color: #0b0d07;
+  font-size: clamp(8px, .8vw, 13px); line-height: 1; white-space: nowrap; overflow: hidden;
+  transition: background-color .8s ease, transform .2s ease, box-shadow .2s;
+}
+.shades__tile:hover { transform: translateZ(40px) scale(1.25); z-index: 2; box-shadow: 0 14px 30px -10px rgba(0,0,0,.8); }
+.shades__tile::after {
+  content: attr(data-hex); position: absolute; inset: auto 0 0 0;
+  font: 600 9px/1.4 var(--f-text); background: rgba(10,10,10,.85); color: var(--paper); text-align: center;
+  opacity: 0; transition: opacity .15s;
+}
+.shades__tile:hover::after { opacity: 1; }
+.shades__tile.is-chosen { outline: 3px solid var(--paper); outline-offset: -3px; z-index: 3; }
+.shades__tile.is-chosen::after { opacity: 1; content: "#8ACE00"; background: var(--paper); color: var(--ink); }
+.shades__picked {
+  position: absolute; right: 0; bottom: -44px; font-size: 13px; font-weight: 600; letter-spacing: -.01em;
+  background: var(--brat); color: var(--ink); padding: 5px 9px;
+}
+/* разные варианты надписи */
+.t0 { font-family: "Arial Narrow", Arial, sans-serif; filter: blur(.5px); }
+.t1 { font-family: Arial, sans-serif; font-weight: 700; }
+.t2 { font-family: Arial, sans-serif; font-style: italic; }
+.t3 { font-family: Arial, sans-serif; font-weight: 700; text-transform: uppercase; font-size: .8em; }
+.t4 { font-family: "Times New Roman", serif; font-style: italic; }
+.t5 { font-family: "Courier New", monospace; font-weight: 700; }
+.t6 { font-family: Arial, sans-serif; font-weight: 300; font-size: 1.3em; letter-spacing: -.05em; }
+
+/* ---------- надпись ---------- */
+.type { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: end; }
+.type__text { display: grid; gap: 34px; }
+.specimen { display: flex; align-items: flex-end; gap: 18px; color: var(--paper); }
+.specimen__aa { font-family: Arial, sans-serif; font-size: clamp(110px, 12vw, 200px); line-height: .8; letter-spacing: -.04em; }
+.specimen__name { font-size: 14px; font-weight: 600; text-transform: uppercase; color: rgba(244,244,239,.5); padding-bottom: 8px; }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: end; }
+.lab__art { width: 100%; aspect-ratio: 1; display: block; box-shadow: 0 30px 70px -30px rgba(138,206,0,.35); }
+.lab__controls { display: grid; gap: 18px; }
+.lab__controls label { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: -.01em; color: rgba(244,244,239,.6); }
+.lab__controls output { color: var(--brat); font-variant-numeric: tabular-nums; }
+.lab__controls input { grid-column: 1 / -1; width: 100%; accent-color: var(--brat); }
+.lab__final {
+  all: unset; cursor: pointer; justify-self: start;
+  padding: 10px 16px; border-radius: 99px; background: var(--brat); color: var(--ink);
+  font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: -.01em;
+}
+.lab__final:hover { background: var(--brat-hi); }
+.lab__final:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+
+/* ---------- ранние макеты ---------- */
+/* как в прототипе: текст слева, справа скрин макетов и Фрини, прижаты по низу */
+.drafts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 5vw; align-items: start; }
+.drafts__media { display: grid; gap: 10px; }
+.drafts__media figure img { display: block; width: 100%; height: auto; }
+.drafts__cap { grid-column: 1 / -1; font-size: 12px; color: rgba(244,244,239,.45); letter-spacing: -.01em; }
+
+/* ---------- Arial → обложка ---------- */
+.morph { height: 240vh; margin: -12vh calc(var(--pad) * -2); }
+.morph__stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: grid; place-items: center; overflow: hidden;
+}
+.morph__word {
+  font-family: Arial, Helvetica, sans-serif; font-weight: 400;
+  font-size: min(27vw, 46vh); line-height: 1; letter-spacing: -.02em; color: var(--brat);
+  transform-origin: 50% 60%; will-change: transform, filter;
+}
+
+@media (max-width: 760px) {
+  .ch1 { gap: 14vh; padding: 12vh var(--pad); }
+  .ch1__intro, .shades, .type, .lab { grid-template-columns: 1fr; }
+  .ch1__intro { margin-top: 0; }
+  .ch1__title { font-size: 14.6vw; }   /* «идея на телефоне» ровно во всю ширину */
+
+    .shades__wall { grid-template-columns: repeat(8, 1fr); }
+  .drafts { grid-template-columns: 1fr; gap: 28px; }
+  .morph { margin: -6vh calc(var(--pad) * -1); height: 200vh; }
+  .morph__word { font-size: 34vw; }
+}
+@media (prefers-reduced-motion: reduce) { .shades__tile { transition: none; } }
+
+/* колонка главы не растягивается под слишком длинную строку — скрипт подгоняет её сам */
+.ch1 { grid-template-columns: minmax(0, 1fr); }
+.ch1 > * { min-width: 0; }
+.ch1__head { grid-template-columns: minmax(0, 1fr); }
