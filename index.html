@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=48">
   <link rel="stylesheet" href="css/layout-lab.css?v=2">
-  <link rel="stylesheet" href="css/story.css?v=9">
+  <link rel="stylesheet" href="css/story.css?v=18">
   <link rel="stylesheet" href="css/ch1.css?v=24">
   <link rel="stylesheet" href="css/ch2.css?v=5">
   <link rel="stylesheet" href="css/ch3.css?v=3">
@@ -81,33 +81,13 @@
   <!-- ============ БЛОК 2: обложка улетает в телефон, текст заливается цветом при скролле ============ -->
   <section class="story" id="story">
     <div class="story__stage">
+      <!-- телефон — готовый макет плеера, поверх него наша обложка -->
       <div class="phone" aria-hidden="true">
-        <div class="phone__screen">
-          <div class="phone__status"><span>9:41</span><i class="phone__island"></i><span class="phone__icons"><svg class="ic-signal" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg class="ic-batt" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill-opacity=".45"/></svg></span></div>
-          <div class="phone__grab"></div>
-          <div class="phone__art" id="slot">
-            <div class="phone__final"><span class="cover-word">brat</span></div>
-          </div>
-          <div class="phone__meta">
-            <div><b class="phone__track">360</b><span class="phone__artist">Charli xcx</span></div>
-            <span class="phone__more"><svg viewBox="0 0 16 4"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="14" cy="2" r="1.6"/></svg></span>
-          </div>
-          <div class="phone__bar"><i data-prog></i></div>
-          <div class="phone__times"><span data-tnow>0:00</span><span data-tleft>−2:13</span></div>
-          <div class="phone__controls">
-            <svg viewBox="0 0 24 24"><path d="M11 6.5v11L3 12zM20 6.5v11L12 12z"/></svg>
-            <button class="phone__play" type="button" data-play tabindex="-1">
-              <svg class="i-play" viewBox="0 0 24 24"><path d="M7.5 4.8v14.4c0 .8.9 1.3 1.6.9l11.2-7.2c.6-.4.6-1.3 0-1.7L9.1 3.9c-.7-.4-1.6.1-1.6.9z"/></svg>
-              <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>
-            </button>
-            <svg viewBox="0 0 24 24"><path d="M4 6.5v11L12 12zM13 6.5v11l8-5.5z"/></svg>
-          </div>
-          <div class="phone__vol">
-            <svg viewBox="0 0 24 24"><path d="M4 9h3.5L12 5v14l-4.5-4H4z"/></svg>
-            <div class="phone__vol-bar"><i></i></div>
-            <svg viewBox="0 0 24 24"><path d="M3 9h3.5L11 5v14l-4.5-4H3z"/><path d="M14.5 8.5a5 5 0 0 1 0 7M17.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </div>
+        <img class="phone__mock" src="assets/phone-player.webp" alt="" width="1010" height="2000">
+        <div class="phone__art" id="slot">
+          <div class="phone__final"><span class="cover-word">brat</span></div>
         </div>
+        <button class="phone__play" type="button" data-play tabindex="-1" aria-label="Включить музыку"></button>
       </div>
 
       <div class="story__text" id="storyText">
