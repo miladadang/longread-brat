@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/ch1.css?v=24">
   <link rel="stylesheet" href="css/ch2.css?v=5">
   <link rel="stylesheet" href="css/ch3.css?v=3">
-  <link rel="stylesheet" href="css/ch4.css?v=8">
+  <link rel="stylesheet" href="css/ch4.css?v=12">
   <link rel="stylesheet" href="css/preloader.css?v=3">
 </head>
 <body data-layout="2">
@@ -220,23 +220,20 @@
       <h2 class="ch1__title ch4__title"><span>brat <em class="ch4__anchor">стал</em></span><span>словом года</span></h2>
     </header>
 
-    <!-- плитка-плакат: плитки собираются по скроллу -->
-    <div class="ch4__poster" id="ch4Poster">
-      <div class="ch4__stage">
-        <div class="k">
-          <div class="k__cell k__rep" aria-hidden="true"><div class="k__repIn"><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p></div></div>
-          <div class="k__cell k__lead"><div class="k__in" id="ch4Lead">
-            <p>В&nbsp;ноябре 2024 года Collins Dictionary выбрал <i>brat</i> словом года. Слово получило новое значение: уверенный, независимый и&nbsp;гедонистический образ.</p>
-            <p>Название альбома стало обозначать настроение и&nbsp;стиль жизни, которые вышли далеко за&nbsp;пределы музыки.</p>
-          </div></div>
-          <div class="k__cell k__dict"><div class="k__in">
-            <p class="k__word">brat<small>[bræt]</small></p>
-            <p class="k__def"><em>сущ.</em><s class="k__old">избалованный, капризный ребёнок</s></p>
-            <p class="k__def"><em>прил. · слово года 2024</em><b class="k__new">уверенный, независимый и&nbsp;гедонистический</b>&nbsp;— о&nbsp;человеке, его&nbsp;настроении и&nbsp;образе жизни</p>
-          </div></div>
-          <div class="k__cell k__num"><div class="k__in"><p class="k__year" aria-label="2024"><span>2</span><span>0</span><span>2</span><span>4</span></p><span class="k__cap">слово года</span></div></div>
-          <div class="k__cell k__src" aria-hidden="true"><div class="k__in"><p class="k__pat">charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b> charli xcx <b>brat</b></p></div></div>
-        </div>
+    <div class="ch4__row">
+      <div class="ch1__lead ch4__lead">
+        <p class="ch1__p ch1__p--big">В&nbsp;ноябре 2024 года Collins Dictionary выбрал <i>brat</i> словом года. Слово получило новое значение: уверенный, независимый и&nbsp;гедонистический образ.</p>
+        <p class="ch1__p ch1__p--big">Название альбома стало обозначать настроение и&nbsp;стиль жизни, которые вышли&nbsp;далеко за&nbsp;пределы музыки.</p>
+      </div>
+
+      <!-- две плитки: колонка BRAT крутится, словарь перечёркивает старое значение -->
+      <div class="k" id="ch4Tiles">
+        <div class="k__cell k__rep" aria-hidden="true"><div class="k__repIn"><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p><p>BRAT</p></div></div>
+        <div class="k__cell k__dict"><div class="k__in">
+          <p class="k__word">brat<small>[bræt]</small></p>
+          <p class="k__def"><em>сущ.</em><s class="k__old">избалованный, капризный ребёнок</s></p>
+          <p class="k__def"><em>прил. · слово года 2024</em><b class="k__new">уверенный, независимый и&nbsp;гедонистический</b>&nbsp;— о&nbsp;человеке, его&nbsp;настроении и&nbsp;образе жизни</p>
+        </div></div>
       </div>
     </div>
   </section>
@@ -249,7 +246,7 @@
   <script src="js/story.js?v=3"></script>
   <script src="js/ch1.js?v=16"></script>
   <script src="js/ch3.js?v=3"></script>
-  <script src="js/ch4.js?v=3"></script>
+  <script src="js/ch4.js?v=5"></script>
     <!-- <script src="js/layout-lab.js?v=2"></script> панель выбора раскладки, выключена -->
 </body>
 </html>

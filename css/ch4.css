@@ -1,40 +1,31 @@
 /* ========== ГЛАВА 4: brat стал словом года ========== */
-.ch4 { padding-top: 10vh; padding-bottom: 6vh; gap: 4vh; overflow-x: clip; --blue: #2A2AF0; }
+.ch4 { padding-top: 10vh; gap: 12vh; overflow-x: clip; --blue: #2A2AF0; }
 /* «словом года» начинается под словом «стал» — отступ ставит скрипт */
 .ch4__anchor { font-style: normal; }
 .ch4__title.is-anchored > span + span { align-self: flex-start; transform-origin: 0 100%; }
 
-/* ---------- плитка-плакат: сцена держится, пока плитки собираются ---------- */
-.ch4__poster { height: 240vh; }
-.ch4__stage { position: sticky; top: 0; height: 100svh; padding: 7vh 0; display: grid; }
+/* слева вступление (как в главах 2–3), справа две плитки по центру своей половины */
+.ch4__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.ch4__lead { margin-top: -.3em; max-width: 20.5em; }   /* верх заглавных = верх плиток */
+
 .k {
-  display: grid; gap: 6px; min-height: 0;
-  grid-template-columns: 1fr 1.55fr 1fr; grid-template-rows: 1fr auto;
-  grid-template-areas: "rep lead dict" "num num src";
+  width: 100%; height: min(62vh, 600px);   /* во всю правую половину — край как у блоков выше */
+  display: grid; gap: 6px; grid-template-columns: 1fr 1.35fr;
 }
 .k__cell { position: relative; overflow: hidden; clip-path: inset(calc(var(--c, 0) * 100%) 0 0 0); }
 .k__in { height: 100%; transform: translateY(calc(var(--c, 0) * 30%)); }
 
-/* колонка BRAT */
-.k__rep { grid-area: rep; background: var(--brat); }
-.k__repIn { position: absolute; inset: 0 0 auto; transform: translateY(var(--ry, 0%)); }
-.k__rep p { font: 700 clamp(80px, 10.5vw, 190px)/.78 var(--f-display); color: var(--ink); text-align: center; -webkit-text-stroke: .015em var(--ink); }
+/* колонка BRAT крутится без остановки */
+.k__rep { background: var(--brat); }
+.k__repIn { position: absolute; inset: 0 0 auto; animation: k-up 18s linear infinite; }
+.k__rep p { font: 700 clamp(64px, 7.4vw, 130px)/.78 var(--f-display); color: var(--ink); text-align: center; -webkit-text-stroke: .015em var(--ink); }
 .k__rep p:nth-child(3n+2) { color: var(--blue); -webkit-text-stroke-color: var(--blue); }
-
-/* вступление — «читается» по скроллу */
-.k__lead { grid-area: lead; background: #151515; }
-.k__lead .k__in { display: grid; align-content: center; gap: 1.22em; padding: 2.2vw 3vw; font-size: clamp(20px, 1.9vw, 30px); }
-.k__lead p { max-width: 20.5em; font-weight: 600; line-height: 1.22; letter-spacing: -.035em; text-wrap: pretty; color: var(--paper); }
-.k__lead .w { color: rgba(244, 244, 239, .16); transition: color .35s ease; }
-.k__lead .w.on { color: var(--paper); }
-.k__lead i { font-style: normal; padding: 0 .12em; }
-.k__lead i.w { background: linear-gradient(var(--brat), var(--brat)) no-repeat 0 60% / 0% 92%; transition: background-size .55s cubic-bezier(.6, 0, .2, 1), color .35s ease .1s; }
-.k__lead i.w.on { background-size: 100% 92%; color: var(--ink); }
+@keyframes k-up { to { transform: translateY(-50%); } }
 
 /* словарь: старое значение перечёркивается, новое заливается зелёным */
-.k__dict { grid-area: dict; background: var(--paper); color: var(--ink); }
-.k__dict .k__in { display: grid; align-content: start; gap: 3.2vh; padding: 2.2vw; }
-.k__word { font: 700 clamp(44px, 4.6vw, 80px)/.9 Arial, Helvetica, sans-serif; letter-spacing: -.04em; }
+.k__dict { background: var(--paper); color: var(--ink); }
+.k__dict .k__in { display: grid; align-content: start; gap: 3.2vh; padding: clamp(18px, 2vw, 30px); }
+.k__word { font: 700 clamp(44px, 4.2vw, 72px)/.9 Arial, Helvetica, sans-serif; letter-spacing: -.04em; }
 .k__word small { font: 400 .3em/1 var(--f-text); color: #888; margin-left: .4em; letter-spacing: 0; }
 .k__def { font: 500 clamp(14px, 1.15vw, 18px)/1.32 var(--f-text); letter-spacing: -.02em; }
 .k__def em { font-style: normal; display: block; font: 600 11px/1 var(--f-text); text-transform: uppercase; letter-spacing: .04em; color: #888; margin-bottom: .5em; }
@@ -43,31 +34,10 @@
 .k__new { font-weight: 600; padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
   background: linear-gradient(var(--brat), var(--brat)) no-repeat 0 0 / calc(var(--hl, 0) * 100%) 100%; }
 
-/* 2024: цифры поднимаются по одной */
-.k__num { grid-area: num; background: var(--brat); }
-/* внутри та же сетка, что у плиток сверху: 2024 стоит ровно под колонкой BRAT */
-.k__num .k__in { display: grid; grid-template-columns: 1fr 6px 1.55fr; align-items: center; padding: 1.4vw 0; }
-.k__year { display: flex; overflow: hidden; justify-self: center; font: 700 clamp(80px, 10.5vw, 190px)/.92 var(--f-display); color: var(--blue); -webkit-text-stroke: .015em var(--blue); padding-top: .06em; }
-.k__year span { display: block; transform: translateY(calc((1 - var(--d, 1)) * 110%)); }
-/* подпись — как «глава 4» */
-.k__cap { grid-column: 3; justify-self: end; align-self: end; margin-right: 2.4vw; font: 600 14px/1.2 var(--f-text); letter-spacing: -.01em; text-transform: uppercase; color: var(--ink); }
-
-/* синяя плашка с узором */
-.k__src { grid-area: src; background: var(--blue); }
-.k__src .k__in { padding: 1.6vw; display: grid; align-content: center; }
-.k__pat { font: 600 11px/1.5 var(--f-text); color: rgba(244,244,239,.35); letter-spacing: .08em; word-spacing: .6em; text-transform: uppercase; max-height: 9em; overflow: hidden; transform: translateX(var(--px, 0%)); width: 160%; }
-.k__pat b { color: var(--brat); font-weight: 600; }
-
 @media (max-width: 760px) {
-  .ch4 { gap: 6vh; }
-  .ch4__poster { height: auto; }
-  .ch4__stage { position: static; height: auto; padding: 0; }
-  .k { grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-template-areas: "lead lead" "rep dict" "num num" "src src"; }
-  .k__lead .k__in { padding: 22px; font-size: 20px; }
-  .k__dict .k__in, .k__src .k__in { padding: 16px; }
-  .k__rep { min-height: 52vh; } .k__rep p { font-size: 22vw; }
-  .k__num .k__in { grid-template-columns: 1fr; padding: 14px 0; }
-  .k__year { font-size: 40vw; } .k__cap { display: none; }
-  .k__src { min-height: 14vh; }
+  .ch4 { gap: 8vh; }
+  .ch4__row { grid-template-columns: 1fr; gap: 48px; }
+  .k { width: 100%; height: 66vh; grid-template-columns: 1fr 1.4fr; }
+  .k__rep p { font-size: 20vw; }
 }
-@media (prefers-reduced-motion: reduce) { .k__lead .w { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .k__repIn { animation: none; } }
