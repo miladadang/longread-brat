@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Творческий проект</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<!-- Страница самодостаточная: стили внутри, чтобы она работала на любом адресе, даже глубоко вложенном -->
+<style>
+  :root { --brat: #8ACE00; --ink: #0A0A0A; --pad: clamp(16px, 2.6vw, 40px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: "Inter", system-ui, sans-serif; letter-spacing: -.02em; background: var(--brat); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .e { position: relative; min-height: 100svh; padding: calc(var(--pad) * 2); display: grid; place-items: center; align-content: center; gap: 6vh; overflow: clip; }
+  /* слово печатается и стирается, как в генераторе обложек brat */
+  .e__w { font-family: "Arial Narrow", Arial, sans-serif; font-stretch: condensed; letter-spacing: -.04em; color: #111; filter: blur(1.4px); transform: scaleX(.88);
+    font-size: clamp(56px, 11vw, 220px); line-height: 1; text-align: center; min-height: 1em; white-space: nowrap; }
+  .e__w::after { content: ""; display: inline-block; width: .04em; height: .8em; margin-left: .04em; background: #111; vertical-align: -.05em; animation: car 1s steps(1) infinite; }
+  @keyframes car { 50% { opacity: 0; } }
+  .e__sub { font: 600 14px/1.3 "Inter", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .02em; text-align: center; }
+  .e__btn { display: inline-flex; align-items: center; gap: .6em; font: 600 14px/1 "Inter", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .02em; text-decoration: none;
+    color: var(--brat); background: var(--ink); padding: 14px 20px; border-radius: 99px; transition: background .2s, transform .2s; }
+  .e__btn:hover { background: #222; transform: translateY(-2px); }
+  .e__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .e__w::after { animation: none; } }
+</style>
+</head>
+<body>
+<main class="e">
+  <div class="e__w" id="w" aria-hidden="true">404</div>
+  <h1 class="e__sub">ошибка 404 такой страницы нет</h1>
+  <a class="e__btn" id="home" href="/">Вернуться к лонгриду →</a>
+</main>
+<script>
+  // на GitHub Pages сайт лежит в /longread-brat/, локально — в корне
+  const base = location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/';
+  document.getElementById('home').href = base;
+
+  const w = document.getElementById('w');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = ['brat', 'страница', 'не найдена', '404'];
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    (async () => {
+      for (let wi = 0; ; wi++) {
+        const t = words[wi % words.length];
+        for (let i = 1; i <= t.length; i++) { w.textContent = t.slice(0, i); await wait(90); }
+        await wait(1400);
+        for (let i = t.length; i >= 0; i--) { w.textContent = t.slice(0, i); await wait(40); }
+        await wait(300);
+      }
+    })();
+  }
+</script>
+</body>
+</html>
