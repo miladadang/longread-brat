@@ -3,7 +3,8 @@
 .ch1 {
   background: var(--ink); color: var(--paper);
   padding: 18vh calc(var(--pad) * 2) 16vh;
-  display: grid; gap: 22vh;
+  /* блок = мысль: между блоками главы одинаковый воздух */
+  display: grid; gap: 30vh;
 }
 .ch1__p { text-wrap: pretty; font-size: clamp(16px, 1.25vw, 19px); font-weight: 500; line-height: 1.42; letter-spacing: -.02em; max-width: 34em; color: rgba(244,244,239,.82); }
 .ch1__p--big { font-size: clamp(20px, 1.9vw, 30px); font-weight: 600; line-height: 1.22; letter-spacing: -.035em; color: var(--paper); max-width: 24em; }
@@ -28,7 +29,8 @@
 .ch1__lead .ch1__p--big { max-width: none; text-wrap: pretty; }
 
 /* ---------- вступление + титры ---------- */
-.ch1__intro { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: -10vh; }
+/* вступление относится к заголовку — стоит к нему ближе, чем блоки друг к другу */
+.ch1__intro { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: -21vh; }
 
 /* ---------- 500 оттенков ---------- */
 .shades { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-items: end; }
@@ -80,7 +82,9 @@
 .t6 { font-family: Arial, sans-serif; font-weight: 300; font-size: 1.3em; letter-spacing: -.05em; }
 
 /* ---------- надпись ---------- */
-.type { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: end; }
+.type { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-items: end; }
+/* три строки почти одной длины без принудительного переноса */
+.type__text .ch1__p { max-width: 29em; }
 .type__text { display: grid; gap: 34px; }
 .specimen { display: flex; align-items: flex-end; gap: 18px; color: var(--paper); }
 .specimen__aa { font-family: Arial, sans-serif; font-size: clamp(110px, 12vw, 200px); line-height: .8; letter-spacing: -.04em; }
@@ -105,10 +109,13 @@
 .drafts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 5vw; align-items: start; }
 .drafts__media { display: grid; gap: 10px; }
 .drafts__media figure img { display: block; width: 100%; height: auto; }
+/* чёрная сцена в кадре (#000) сливается с фоном страницы, а не торчит тёмным квадратом */
+.drafts__media figure img { mix-blend-mode: lighten; }
 .drafts__cap { grid-column: 1 / -1; font-size: 12px; color: rgba(244,244,239,.45); letter-spacing: -.01em; }
 
 /* ---------- Arial → обложка ---------- */
-.morph { height: 240vh; margin: -12vh calc(var(--pad) * -2); }
+/* слово brat стоит по центру экрана — сверху до него такой же воздух, как между блоками */
+.morph { height: 240vh; margin: calc(-50vh + min(13.5vw, 23vh)) calc(var(--pad) * -2) -12vh; }
 .morph__stage {
   position: sticky; top: 0; height: 100vh; height: 100svh;
   display: grid; place-items: center; overflow: hidden;
@@ -120,15 +127,16 @@
 }
 
 @media (max-width: 760px) {
-  .ch1 { gap: 14vh; padding: 12vh var(--pad); }
+  .ch1 { gap: 18vh; padding: 12vh var(--pad); }
   .ch1__intro, .shades, .type, .lab { grid-template-columns: 1fr; }
-  .ch1__intro { margin-top: 0; }
+  .shades, .type { gap: 36px; }
+  .ch1__intro { margin-top: -11vh; }
   .ch1__title { font-size: 14.6vw; }   /* «идея на телефоне» ровно во всю ширину */
 
   .shades__wall { grid-template-columns: repeat(8, 1fr); }
   .shades__view { width: 100%; }
   .drafts { grid-template-columns: 1fr; gap: 28px; }
-  .morph { margin: -6vh calc(var(--pad) * -1); height: 200vh; }
+  .morph { margin: calc(-50vh + 17vw) calc(var(--pad) * -1) -6vh; height: 200vh; }
   .morph__word { font-size: 34vw; }
 }
 @media (prefers-reduced-motion: reduce) { .shades__tile { transition: none; } }
