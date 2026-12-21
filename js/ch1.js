@@ -144,11 +144,18 @@
     off.width = off.height = n;
     octx.fillStyle = '#8ACE00'; octx.fillRect(0, 0, n, n);
     octx.save();
-    octx.filter = b ? `blur(${b * .9 * n / S}px)` : 'none';
     octx.fillStyle = '#000'; octx.textAlign = 'center'; octx.textBaseline = 'middle';
     octx.translate(n / 2, n / 2); octx.scale(w, 1);
     octx.font = `${Math.round(n * .27)}px Arial, sans-serif`;
-    octx.fillText('brat', 0, 0);
+    const r = b * .9 * n / S;                        // радиус размытия
+    if (r > .05) {
+      // ctx.filter не работает в Safari и на iPhone, поэтому размываем тенью:
+      // сама надпись рисуется за краем холста, на квадрат попадает только её размытая тень
+      const K = n * 4;
+      octx.shadowColor = '#000'; octx.shadowBlur = r * 2;
+      octx.shadowOffsetX = K * w;                    // смещение тени не масштабируется вместе с текстом
+      octx.fillText('brat', -K, 0);
+    } else octx.fillText('brat', 0, 0);
     octx.restore();
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, S, S); ctx.drawImage(off, 0, 0, S, S);
