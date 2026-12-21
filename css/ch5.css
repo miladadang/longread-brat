@@ -11,13 +11,13 @@
 .ch5__fader { max-width: 29em; }
 
 /* шкала */
-.ch5__line { grid-area: line; list-style: none; position: relative; display: grid; gap: 10vh; padding-left: 56px; }   /* без нижнего отступа: левый текст останавливается ровно по низу текста 1 июля */
+.ch5__line { --pl: 56px; --cx: 11px; grid-area: line; list-style: none; position: relative; display: grid; gap: 10vh; padding-left: var(--pl); }   /* --cx — ось линии: и линия, и кружки центрируются по ней */   /* без нижнего отступа: левый текст останавливается ровно по низу текста 1 июля */
 /* линия идёт от первой точки до последней — длину ставит скрипт */
-.ch5__line::before { content: ""; position: absolute; left: 10px; top: calc(var(--dotT, 0px) + 8px); height: var(--len, 0px); width: 2px; background: rgba(244,244,239,.15); }
-.ch5__fill { position: absolute; left: 10px; top: calc(var(--dotT, 0px) + 8px); width: 2px; height: calc(var(--p, 0) * var(--len, 0px)); background: var(--brat); }
+.ch5__line::before { content: ""; position: absolute; left: var(--cx); transform: translateX(-50%); top: calc(var(--dotT, 0px) + 8px); height: var(--len, 0px); width: 2px; background: rgba(244,244,239,.15); }
+.ch5__fill { position: absolute; margin: 0; padding: 0; left: var(--cx); transform: translateX(-50%); top: calc(var(--dotT, 0px) + 8px); width: 2px; height: calc(var(--p, 0) * var(--len, 0px)); background: var(--brat); }
 .ch5__ev { position: relative; display: grid; gap: 14px; opacity: .25; transition: opacity .4s; }
 .ch5__ev.on { opacity: 1; }
-.ch5__ev::before { content: ""; position: absolute; left: -53px; top: var(--dotT, 0px); width: 16px;   /* верх кружка = верх букв даты */ height: 16px; border-radius: 50%;
+.ch5__ev::before { content: ""; position: absolute; left: calc(var(--cx) - var(--pl)); transform: translateX(-50%); top: var(--dotT, 0px); width: 16px;   /* верх кружка = верх букв даты */ height: 16px; border-radius: 50%;
   background: var(--ink); border: 2px solid rgba(244,244,239,.4); transition: background .3s, border-color .3s; }
 .ch5__ev.on::before { background: var(--brat); border-color: var(--brat); }
 .ch5__date { font: 700 clamp(48px, 5vw, 92px)/.84 var(--f-display); color: var(--brat); -webkit-text-stroke: .02em currentColor; text-transform: uppercase; }
@@ -30,7 +30,6 @@
   .ch5__lead { grid-area: lead; margin-top: 0; }
   .ch5__line { margin-top: 0; }
   .ch5__fader { grid-area: fader; }
-  .ch5__line { padding-left: 44px; gap: 6vh; margin-bottom: 0; }
-  .ch5__ev::before { left: -41px; }
+  .ch5__line { --pl: 44px; gap: 6vh; margin-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ch5__ev { transition: none; } }
